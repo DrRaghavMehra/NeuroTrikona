@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>NeuroTrikona · Vedanta AI Labs</title>
+<style>
+:root{
+  --bg:#0e0e12;--bg2:#16161c;--bg3:#1e1e28;--bg4:#252530;
+  --border:#2e2e3e;--border2:#3a3a50;
+  --text:#e8e6f0;--muted:#888899;--hint:#55556a;
+  --purple:#9b8fe8;--purple2:#c5bcf8;--purple-bg:#1a1830;
+  --teal:#4ecba0;--teal-bg:#0d2820;
+  --coral:#e87a52;--coral-bg:#2a1510;
+  --blue:#5fa8e8;--blue-bg:#0d1e30;
+  --amber:#e8a832;--amber-bg:#241a08;
+  --green:#72c45a;
+  --r:10px;--r2:16px;
+  font-size:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.6;min-height:100vh}
+a{color:var(--purple);text-decoration:none}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;background:rgba(14,14,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-size:15px;font-weight:600;letter-spacing:-.02em;color:var(--text)}
+.logo span{color:var(--purple)}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{font-size:13px;color:var(--muted);transition:color .15s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{font-size:13px;padding:7px 16px;border-radius:var(--r);background:var(--purple);color:#0e0e12;font-weight:600;border:none;cursor:pointer;transition:opacity .15s}
+.nav-cta:hover{opacity:.85}
+
+/* ── HERO ── */
+.hero{text-align:center;padding:5rem 1.5rem 3rem;max-width:760px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 14px;border-radius:99px;background:var(--purple-bg);color:var(--purple2);border:1px solid rgba(155,143,232,.2);margin-bottom:1.5rem}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.15;letter-spacing:-.03em;margin-bottom:1rem}
+.hero h1 span{color:var(--purple)}
+.hero p{font-size:1.05rem;color:var(--muted);max-width:560px;margin:0 auto 2rem}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{padding:11px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;border:1px solid var(--border2);background:var(--bg3);color:var(--text);transition:all .15s}
+.btn:hover{background:var(--bg4);border-color:var(--border2)}
+.btn.primary{background:var(--purple);color:#0e0e12;border-color:transparent}
+.btn.primary:hover{opacity:.88}
+.stat-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:3rem}
+.stat{text-align:center;padding:1rem 1.5rem;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2)}
+.stat-v{font-size:1.6rem;font-weight:700;color:var(--purple2)}
+.stat-l{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* ── SECTION ── */
+section{padding:4rem 1.5rem;max-width:1100px;margin:0 auto}
+.sec-label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--purple);margin-bottom:.5rem}
+.sec-h{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;letter-spacing:-.02em;margin-bottom:.8rem}
+.sec-p{font-size:.975rem;color:var(--muted);max-width:600px;margin-bottom:2.5rem;line-height:1.7}
+
+/* ── DEVICE TABS ── */
+.tab-row{display:flex;gap:8px;margin-bottom:2rem;flex-wrap:wrap}
+.tab{padding:9px 20px;border-radius:var(--r);font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--muted);transition:all .15s}
+.tab.on{background:var(--bg3);color:var(--text);border-color:var(--border2)}
+
+.device-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+@media(max-width:680px){.device-wrap{grid-template-columns:1fr}}
+.device-svg-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:1.5rem;display:flex;align-items:center;justify-content:center}
+.device-svg-card svg{max-width:100%;height:auto}
+.sensor-info{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:1.25rem}
+.sensor-detail{background:var(--bg3);border-radius:var(--r);padding:1rem;margin-bottom:1rem;min-height:88px}
+.sd-name{font-size:14px;font-weight:600;margin-bottom:4px}
+.sd-text{font-size:13px;color:var(--muted);line-height:1.6}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.li{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);padding:7px 10px;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .15s}
+.li:hover,.li.on{background:var(--bg3);color:var(--text);border-color:var(--border2)}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dsec{display:none}
+.dsec.on{display:block}
+
+/* ── SENSORS GRID ── */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:1.25rem;transition:border-color .15s}
+.card:hover{border-color:var(--border2)}
+.card-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:.75rem}
+.card h3{font-size:14px;font-weight:600;margin-bottom:4px}
+.card p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.card-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:.6rem}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px}
+.tag-v{background:var(--purple-bg);color:var(--purple2)}
+.tag-p{background:var(--coral-bg);color:var(--coral)}
+.tag-k{background:var(--teal-bg);color:var(--teal)}
+
+/* ── DOSHA ── */
+.dosha-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media(max-width:640px){.dosha-grid{grid-template-columns:1fr}}
+.dc{border-radius:var(--r2);padding:1.25rem;border:1px solid var(--border)}
+.dc-v{border-left:3px solid var(--purple)}
+.dc-p{border-left:3px solid var(--coral)}
+.dc-k{border-left:3px solid var(--teal)}
+.dc h3{font-size:15px;font-weight:700;margin-bottom:2px}
+.dc small{font-size:12px;color:var(--muted);display:block;margin-bottom:.75rem}
+.dc-item{font-size:12px;color:var(--muted);padding:5px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px}
+.dc-item:last-child{border:none}
+.dot6{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+.pv-block{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:1.25rem;margin-top:1.5rem}
+.pv-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pv-label{font-size:13px;font-weight:600;width:70px;flex-shrink:0}
+.pv-bars{flex:1;display:flex;flex-direction:column;gap:4px}
+.pv-br{display:flex;align-items:center;gap:8px}
+.pv-bl{font-size:10px;color:var(--muted);width:52px}
+.pv-bg{flex:1;height:8px;background:var(--bg4);border-radius:99px;overflow:hidden}
+.pv-bf{height:100%;border-radius:99px}
+.pv-bv{font-size:11px;color:var(--muted);width:28px;text-align:right}
+.pv-note{font-size:12px;color:var(--amber);margin-top:.5rem}
+
+/* ── SUGGESTIONS ── */
+.sugg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+.sg{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:1.25rem}
+.sg-icon{font-size:24px;margin-bottom:.6rem}
+.sg h3{font-size:14px;font-weight:600;margin-bottom:.4rem}
+.sg p{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* ── SPECS TABLE ── */
+.spec-table{width:100%;border-collapse:collapse;font-size:13px}
+.spec-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:500;padding:8px 12px;border-bottom:1px solid var(--border)}
+.spec-table td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top}
+.spec-table td:first-child{color:var(--muted);width:180px}
+.spec-table tr:last-child td{border:none}
+
+/* ── CTA ── */
+.cta-band{text-align:center;padding:5rem 1.5rem;background:linear-gradient(180deg,var(--bg) 0%,var(--purple-bg) 50%,var(--bg) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.cta-band h2{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;letter-spacing:-.02em;margin-bottom:.75rem}
+.cta-band p{color:var(--muted);max-width:480px;margin:0 auto 2rem;font-size:.975rem}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:2rem 1.5rem;border-top:1px solid var(--border);font-size:13px;color:var(--hint)}
+footer span{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Neuro<span>Trikona</span> &nbsp;·&nbsp; <span style="color:var(--muted);font-weight:400">Vedanta AI Labs</span></div>
+  <div class="nav-links">
+    <a href="#devices">Devices</a>
+    <a href="#sensors">Sensors</a>
+    <a href="#doshas">Tridosha</a>
+    <a href="#suggest">AI Engine</a>
+    <a href="#specs">Specs</a>
+  </div>
+  <button class="nav-cta">Request Demo</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">⬡ IKS-AI · Vedanta AI Labs · v1.0</div>
+  <h1>Where <span>Ancient Wisdom</span><br>Meets Biosensor Intelligence</h1>
+  <p>Two wearable devices — a daytime headband and a nighttime sleep mask — that decode your neural, metabolic, and autonomic signals through the lens of Tridosha Prakriti and Vikriti.</p>
+  <div class="hero-btns">
+    <button class="btn primary" onclick="document.getElementById('devices').scrollIntoView({behavior:'smooth'})">Explore Devices</button>
+    <button class="btn" onclick="document.getElementById('doshas').scrollIntoView({behavior:'smooth'})">Tridosha Map</button>
+  </div>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-v">9</div><div class="stat-l">Sensor modalities</div></div>
+    <div class="stat"><div class="stat-v">3+2</div><div class="stat-l">Dosha · Guna tracking</div></div>
+    <div class="stat"><div class="stat-v">24/7</div><div class="stat-l">Continuous monitoring</div></div>
+    <div class="stat"><div class="stat-v">250Hz</div><div class="stat-l">EEG sampling rate</div></div>
+  </div>
+</div>
+
+<!-- DEVICES -->
+<section id="devices">
+  <div class="sec-label">Form Factors</div>
+  <h2 class="sec-h">Two Devices, One Ecosystem</h2>
+  <p class="sec-p">The NeuroSeva headband captures your waking brain state — during yoga, meditation, deep work, or athletic performance. The NidraMudra sleep mask reads your sleeping brain — NREM cycles, REM quality, and Yoga Nidra depth.</p>
+  <div class="tab-row">
+    <button class="tab on" id="btn-b" onclick="swDev('b')">⬡ NeuroSeva — Headband (daytime)</button>
+    <button class="tab" id="btn-m" onclick="swDev('m')">☽ NidraMudra — Sleep Mask (nighttime)</button>
+  </div>
+
+  <div class="dsec on" id="sb">
+    <div class="device-wrap">
+      <div class="device-svg-card">
+        <svg viewBox="0 0 320 340" width="300">
+          <!-- Head shape -->
+          <ellipse cx="160" cy="185" rx="108" ry="118" fill="#16161c" stroke="#2e2e3e" stroke-width="1"/>
+          <ellipse cx="160" cy="82" rx="100" ry="32" fill="#1e1e28" stroke="#2e2e3e" stroke-width=".5"/>
+          <!-- Ears -->
+          <ellipse cx="52" cy="190" rx="10" ry="16" fill="#1e1e28" stroke="#2e2e3e" stroke-width=".8"/>
+          <ellipse cx="268" cy="190" rx="10" ry="16" fill="#1e1e28" stroke="#2e2e3e" stroke-width=".8"/>
+          <!-- Eyes -->
+          <path d="M114 188 Q128 182 142 187" fill="none" stroke="#3a3a50" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M178 187 Q192 181 206 187" fill="none" stroke="#3a3a50" stroke-width="1.2" stroke-linecap="round"/>
+          <ellipse cx="128" cy="199" rx="14" ry="9" fill="#1e1e28" stroke="#3a3a50" stroke-width=".8"/>
+          <ellipse cx="192" cy="199" rx="14" ry="9" fill="#1e1e28" stroke="#3a3a50" stroke-width=".8"/>
+          <!-- Nose -->
+          <path d="M148 218 Q155 234 150 240 Q160 245 170 240 Q165 234 172 218" fill="none" stroke="#3a3a50" stroke-width=".7"/>
+          <!-- Mouth -->
+          <path d="M147 256 Q160 266 173 256" fill="none" stroke="#3a3a50" stroke-width=".8" stroke-linecap="round"/>
+          <!-- Headband -->
+          <rect x="56" y="102" width="208" height="38" rx="10" fill="#1a1830" stroke="#9b8fe8" stroke-width="1.2"/>
+          <line x1="56" y1="116" x2="264" y2="116" stroke="#9b8fe8" stroke-width=".4" opacity=".3"/>
+          <line x1="56" y1="129" x2="264" y2="129" stroke="#9b8fe8" stroke-width=".4" opacity=".3"/>
+          <text x="160" y="113" text-anchor="middle" font-size="9" fill="#c5bcf8" font-family="sans-serif">NeuroSeva — sensor array</text>
+          <!-- Sensor dots -->
+          <circle cx="68" cy="122" r="7" fill="#9b8fe8" stroke="#c5bcf8" stroke-width="1.5" style="cursor:pointer" onclick="ps('b',0)"/>
+          <text x="68" y="122" text-anchor="middle" dominant-baseline="central" font-size="8" fill="#1a1830" font-weight="bold" font-family="sans-serif">1</text>
+          <circle cx="112" cy="110" r="7" fill="#9b8fe8" stroke="#c5bcf8" stroke-width="1.5" style="cursor:pointer" onclick="ps('b',1)"/>
+          <text x="112" y="110" text-anchor="middle" dominant-baseline="central" font-size="8" fill="#1a1830" font-weight="bold" font-family="sans-serif">2</text>
+          <circle cx="160" cy="106" r="7" fill="#5fa8e8" stroke="#b3d5f5" stroke-width="1.5" style="cursor:pointer" onclick="ps('b',2)"/>
+          <text x="160" y="106" text-anchor="middle" dominant-baseline="central" font-size="8" fill="#0d1e30" font-weight="bold" font-family="sans-serif">3</text>
+          <circle cx="208" cy="110" r="7" fill="#9b8fe8" stroke="#c5bcf8" stroke-width="1.5" style="cursor:pointer" onclick="ps('b',3)"/>
+          <text x="208" y="110" text-anchor="middle" dominant-baseline="central" font-size="8" fill="#1a1830" font-weight="bold" font-family="sans-serif">4</text>
+          <circle cx="252" cy="122" r="7" fill="#9b8fe8" stroke="#c5bcf8" stroke-width="1.5" style="cursor:pointer" onclick="ps('b',4)"/>
+          <text x="252" y="122" text-anchor="middle" dominant-baseline="central" font-size="8" fill="#1a1830" font-weight="bold" font-family="sans-serif">5</text>
+          <circle cx="160" cy="132" r="7" fill="#e87a52" stroke="#f5c4b3" stroke-width="1.5" style="cursor:pointer" onclick="ps('b',5)"/>
+          <text x="160" y="132" text-anchor="middle" dominant-baseline="central" font-size="8" fill="#2a1510" font-weight="bold" font-family="sans-serif">6</text>
+        </svg>
+      </div>
+      <div class="sensor-info">
+        <div class="sensor-detail" id="si-b">
+          <div class="sd-name" style="color:var(--muted)">Select a sensor point</div>
+          <div class="sd-text">Click a numbered dot on the headband illustration or a sensor in the list below.</div>
+        </div>
+        <div class="legend" id="lg-b"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dsec" id="sm">
+    <div class="device-wrap">
+      <div class="device-svg-card">
+        <svg viewBox="0 0 320 340" width="300">
+          <ellipse cx="160" cy="185" rx="108" ry="118" fill="#16161c" stroke="#2e2e3e" stroke-width="1"/>
+          <ellipse cx="160" cy="82" rx="100" ry="32" fill="#1e1e28" stroke="#2e2e3e" stroke-width=".5"/>
+          <ellipse cx="52" cy="190" rx="10" ry="16" fill="#1e1e28" stroke="#2e2e3e" stroke-width=".8"/>
+          <ellipse cx="268" cy="190" rx="10" ry="16" fill="#1e1e28" stroke="#2e2e3e" stroke-width=".8"/>
+          <path d="M148 222 Q155 238 150 244 Q160 249 170 244 Q165 238 172 222" fill="none" stroke="#3a3a50" stroke-width=".7"/>
+          <path d="M147 266 Q160 276 173 266" fill="none" stroke="#3a3a50" stroke-width=".8" stroke-linecap="round"/>
+          <!-- Sleep mask body -->
+          <rect x="55" y="172" width="210" height="54" rx="14" fill="#0a2a20" stroke="#4ecba0" stroke-width="1.2"/>
+          <!-- Eye pods -->
+          <ellipse cx="122" cy="196" rx="30" ry="19" fill="#04342c" stroke="#4ecba0" stroke-width=".5"/>
+          <ellipse cx="198" cy="196" rx="30" ry="19" fill="#04342c" stroke="#4ecba0" stroke-width=".5"/>
+          <!-- Temporal extensions -->
+          <rect x="27" y="184" width="30" height="12" rx="5" fill="#0a2a20" stroke="#4ecba0" stroke-width=".7"/>
+          <rect x="263" y="184" width="30" height="12" rx="5" fill="#0a2a20" stroke="#4ecba0" stroke-width=".7"/>
+          <text x="160" y="181" text-anchor="middle" font-size="9" fill="#4ecba0" font-family="sans-serif">NidraMudra — sensor array</text>
+          <!-- Sensor dots -->
+          <circle cx="63" cy="193" r="6" fill="#9b8fe8" stroke="#c5bcf8" stroke-width="1.5" style="cursor:pointer" onclick="ps('m',0)"/>
+          <text x="63" y="193" text-anchor="middle" dominant-baseline="central" font-size="8" fill="#1a1830" font-weight="bold" font-family="sans-serif">1</text>
+          <circle cx="93" cy="180" r="6" fill="#e8a832" stroke="#faeeda" stroke-width="1.5" style="cursor:pointer" onclick="ps('m',1)"/>
+          <text x="93" y="180" text-anchor="middle" dominant-baseline="central" font-size="8" fill="#241a08" font-weight="bold" font-family="sans-serif">2</text>
+          <circle cx="122" cy="197" r="6" fill="#5fa8e8" stroke="#b3d5f5" stroke-width="1.5" style="cursor:pointer" onclick="ps('m',2)"/>
+          <text x="122" y="197" text-anchor="middle" dominant-baseline="central" font-size="8" fill="#0d1e30" font-weight="bold" font-family="sans-serif">3</text>
+          <circle cx="160" cy="176" r="6" fill="#9b8fe8" stroke="#c5bcf8" stroke-width="1.5" style="cursor:pointer" onclick="ps('m',3)"/>
+          <text x="160" y="176" text-anchor="middle" dominant-baseline="central" font-size="8" fill="#1a1830" font-weight="bold" font-family="sans-serif">4</text>
+          <circle cx="198" cy="197" r="6" fill="#5fa8e8" stroke="#b3d5f5" stroke-width="1.5" style="cursor:pointer" onclick="ps('m',4)"/>
+          <text x="198" y="197" text-anchor="middle" dominant-baseline="central" font-size="8" fill="#0d1e30" font-weight="bold" font-family="sans-serif">5</text>
+          <circle cx="227" cy="180" r="6" fill="#e8a832" stroke="#faeeda" stroke-width="1.5" style="cursor:pointer" onclick="ps('m',5)"/>
+          <text x="227" y="180" text-anchor="middle" dominant-baseline="central" font-size="8" fill="#241a08" font-weight="bold" font-family="sans-serif">6</text>
+          <circle cx="257" cy="193" r="6" fill="#9b8fe8" stroke="#c5bcf8" stroke-width="1.5" style="cursor:pointer" onclick="ps('m',6)"/>
+          <text x="257" y="193" text-anchor="middle" dominant-baseline="central" font-size="8" fill="#1a1830" font-weight="bold" font-family="sans-serif">7</text>
+          <circle cx="38" cy="190" r="5" fill="#4ecba0" stroke="#e1f5ee" stroke-width="1.5" style="cursor:pointer" onclick="ps('m',7)"/>
+          <text x="38" y="190" text-anchor="middle" dominant-baseline="central" font-size="8" fill="#04342c" font-weight="bold" font-family="sans-serif">8</text>
+          <circle cx="282" cy="190" r="5" fill="#4ecba0" stroke="#e1f5ee" stroke-width="1.5" style="cursor:pointer" onclick="ps('m',7)"/>
+          <text x="282" y="190" text-anchor="middle" dominant-baseline="central" font-size="8" fill="#04342c" font-weight="bold" font-family="sans-serif">8</text>
+        </svg>
+      </div>
+      <div class="sensor-info">
+        <div class="sensor-detail" id="si-m">
+          <div class="sd-name" style="color:var(--muted)">Select a sensor point</div>
+          <div class="sd-text">Click a numbered dot on the sleep mask illustration or a sensor in the list below.</div>
+        </div>
+        <div class="legend" id="lg-m"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SENSORS -->
+<section id="sensors" style="background:var(--bg2);max-width:100%;padding:4rem 1.5rem;border-top:1px solid var(--border)">
+<div style="max-width:1100px;margin:0 auto">
+  <div class="sec-label">Sensor Architecture</div>
+  <h2 class="sec-h">Every Signal, an Ayurvedic Story</h2>
+  <p class="sec-p">Each sensor maps to one or more classical biomarkers in Ayurvedic and yogic physiology — bridging IEEE standards and ancient Darshana in a single platform.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon" style="background:var(--purple-bg);color:var(--purple)">⊕</div>
+      <h3>EEG — 4–6 Channel</h3>
+      <p>24-bit, 250 Hz neural oscillations. Alpha maps to Sattva-Kapha calm; beta to Pitta-Rajas activity; theta to Vata-Sattva deep meditation; delta to Tarpaka Kapha restorative sleep.</p>
+      <div class="card-tags"><span class="tag tag-v">Vata Manas</span><span class="tag tag-p">Pitta Manas</span><span class="tag tag-k">Tarpaka Kapha</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:var(--blue-bg);color:var(--blue)">◎</div>
+      <h3>fNIRS — Prefrontal</h3>
+      <p>Near-infrared spectroscopy measures cerebral oxyhaemoglobin. Direct readout of Sadhaka Pitta — the metabolic fire of intelligence and decision-making in the prefrontal cortex.</p>
+      <div class="card-tags"><span class="tag tag-p">Sadhaka Pitta</span><span class="tag tag-v">Prana Vata</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:var(--coral-bg);color:var(--coral)">∿</div>
+      <h3>EDA + EMG</h3>
+      <p>Electrodermal activity = Pitta-Rajas cortisol arousal. Frontalis EMG = Vata Manas micro-tension. Together they output the Sattva / Rajas / Tamas Guna state in real time.</p>
+      <div class="card-tags"><span class="tag tag-p">Pitta-Rajas</span><span class="tag tag-v">Vata tension</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:var(--amber-bg);color:var(--amber)">◑</div>
+      <h3>EOG — Bilateral</h3>
+      <p>Corneoretinal potential tracks eye movement. Rapid irregular motion = REM / Svapna Avastha. Slow rolling = NREM onset. Essential for sleep stage classification and dream-state quality.</p>
+      <div class="card-tags"><span class="tag tag-v">Svapna Avastha</span><span class="tag tag-k">Kapha deep sleep</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:var(--blue-bg);color:var(--blue)">⊙</div>
+      <h3>IR Eye Tracker</h3>
+      <p>Pupil tracking, blink rate, and lid flutter inside the eye socket. Blink rate below 6/min during Trataka = Dharana quality marker. Detects Yoga Nidra hypnagogic onset.</p>
+      <div class="card-tags"><span class="tag tag-v">Dharana depth</span><span class="tag tag-p">Agni alertness</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:var(--teal-bg);color:var(--teal)">♥</div>
+      <h3>PPG — Temporal Artery</h3>
+      <p>Pulse at the temporal artery — closest major pulse to the brain. Gives HRV, SpO2, and pulse waveform. Nightly HRV RMSSD is the gold-standard Kapha recovery score.</p>
+      <div class="card-tags"><span class="tag tag-k">Kapha recovery</span><span class="tag tag-p">Pitta efficiency</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:var(--purple-bg);color:var(--purple2)">⌀</div>
+      <h3>IR Temperature</h3>
+      <p>Forehead and temporal skin temperature. Above 34°C = Pitta heat excess. Below 32°C = Vata cold. Bilateral asymmetry correlates with Ida-Pingala (left-right Nadi) imbalance.</p>
+      <div class="card-tags"><span class="tag tag-p">Pitta excess</span><span class="tag tag-v">Vata cold</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#1a1830;color:#c5bcf8">≋</div>
+      <h3>Acoustic / Vibration</h3>
+      <p>Bone-conduction microphone detects snoring and apnea events during sleep. Jaw muscle tension via contact mic = Vata-driven bruxism marker. Drives Ujjayi morning protocol.</p>
+      <div class="card-tags"><span class="tag tag-v">Apana Vata</span><span class="tag tag-k">Kapha congestion</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- TRIDOSHA -->
+<section id="doshas">
+  <div class="sec-label">Ayurvedic Intelligence Layer</div>
+  <h2 class="sec-h">Tridosha · Prakriti & Vikriti</h2>
+  <p class="sec-p">Every biomarker feeds a real-time Ayurvedic classifier. Prakriti is your constitutional baseline — assessed once. Vikriti is your current imbalance — tracked continuously and updated every session.</p>
+  <div class="dosha-grid">
+    <div class="dc dc-v">
+      <h3 style="color:var(--purple)">Vata</h3>
+      <small>Air + Ether · Movement · Prana</small>
+      <div class="dc-item"><span class="dot6" style="background:var(--purple)"></span>EEG: high beta variability</div>
+      <div class="dc-item"><span class="dot6" style="background:var(--purple)"></span>Low HRV, erratic pattern</div>
+      <div class="dc-item"><span class="dot6" style="background:var(--purple)"></span>Low skin temperature (&lt;32°C)</div>
+      <div class="dc-item"><span class="dot6" style="background:var(--purple)"></span>High respiratory rate (&gt;18/min)</div>
+      <div class="dc-item"><span class="dot6" style="background:var(--purple)"></span>High EMG frontalis tension</div>
+      <div class="dc-item"><span class="dot6" style="background:var(--purple)"></span>Fragmented sleep, low delta</div>
+    </div>
+    <div class="dc dc-p">
+      <h3 style="color:var(--coral)">Pitta</h3>
+      <small>Fire + Water · Transformation · Agni</small>
+      <div class="dc-item"><span class="dot6" style="background:var(--coral)"></span>fNIRS: high oxy-Hb in PFC</div>
+      <div class="dc-item"><span class="dot6" style="background:var(--coral)"></span>Elevated skin temp (&gt;34°C)</div>
+      <div class="dc-item"><span class="dot6" style="background:var(--coral)"></span>High EDA baseline (cortisol)</div>
+      <div class="dc-item"><span class="dot6" style="background:var(--coral)"></span>Strong, sharp PPG pulse</div>
+      <div class="dc-item"><span class="dot6" style="background:var(--coral)"></span>EEG: Fp1-Fp2 beta dominance</div>
+      <div class="dc-item"><span class="dot6" style="background:var(--coral)"></span>High SpO2, efficient breathing</div>
+    </div>
+    <div class="dc dc-k">
+      <h3 style="color:var(--teal)">Kapha</h3>
+      <small>Earth + Water · Structure · Ojas</small>
+      <div class="dc-item"><span class="dot6" style="background:var(--teal)"></span>EEG: high slow-wave delta</div>
+      <div class="dc-item"><span class="dot6" style="background:var(--teal)"></span>High HRV RMSSD (recovery)</div>
+      <div class="dc-item"><span class="dot6" style="background:var(--teal)"></span>Cool, stable skin temperature</div>
+      <div class="dc-item"><span class="dot6" style="background:var(--teal)"></span>Slow, full PPG pulse waveform</div>
+      <div class="dc-item"><span class="dot6" style="background:var(--teal)"></span>Low respiratory rate (&lt;12/min)</div>
+      <div class="dc-item"><span class="dot6" style="background:var(--teal)"></span>Dense sleep spindles (N2/N3)</div>
+    </div>
+  </div>
+
+  <div class="pv-block">
+    <p style="font-size:13px;color:var(--muted);margin-bottom:1rem">Sample Prakriti vs Vikriti readout — demo data (Vata-Pitta Prakriti with Vata Vikriti elevation)</p>
+    <div class="pv-row">
+      <div class="pv-label" style="color:var(--purple)">Vata</div>
+      <div class="pv-bars">
+        <div class="pv-br"><span class="pv-bl">Prakriti</span><div class="pv-bg"><div class="pv-bf" style="width:35%;background:var(--purple)"></div></div><span class="pv-bv">35%</span></div>
+        <div class="pv-br"><span class="pv-bl">Vikriti</span><div class="pv-bg"><div class="pv-bf" style="width:54%;background:#c5bcf8;opacity:.8"></div></div><span class="pv-bv" style="color:var(--coral)">54% ↑</span></div>
+      </div>
+    </div>
+    <div class="pv-row">
+      <div class="pv-label" style="color:var(--coral)">Pitta</div>
+      <div class="pv-bars">
+        <div class="pv-br"><span class="pv-bl">Prakriti</span><div class="pv-bg"><div class="pv-bf" style="width:45%;background:var(--coral)"></div></div><span class="pv-bv">45%</span></div>
+        <div class="pv-br"><span class="pv-bl">Vikriti</span><div class="pv-bg"><div class="pv-bf" style="width:37%;background:#f0997b;opacity:.8"></div></div><span class="pv-bv">37%</span></div>
+      </div>
+    </div>
+    <div class="pv-row" style="margin-bottom:0">
+      <div class="pv-label" style="color:var(--teal)">Kapha</div>
+      <div class="pv-bars">
+        <div class="pv-br"><span class="pv-bl">Prakriti</span><div class="pv-bg"><div class="pv-bf" style="width:20%;background:var(--teal)"></div></div><span class="pv-bv">20%</span></div>
+        <div class="pv-br"><span class="pv-bl">Vikriti</span><div class="pv-bg"><div class="pv-bf" style="width:9%;background:#5DCAA5;opacity:.8"></div></div><span class="pv-bv">9%</span></div>
+      </div>
+    </div>
+    <p class="pv-note">▲ Vata Vikriti elevated → recommending Hatha slow flow, Nadi Shodhana, Ashwagandha, warm sesame Abhyanga</p>
+  </div>
+</section>
+
+<!-- SUGGESTIONS -->
+<section id="suggest" style="background:var(--bg2);max-width:100%;padding:4rem 1.5rem;border-top:1px solid var(--border)">
+<div style="max-width:1100px;margin:0 auto">
+  <div class="sec-label">AI Suggestion Engine</div>
+  <h2 class="sec-h">From Biomarkers to Healing Protocols</h2>
+  <p class="sec-p">The AI layer maps each sensor pattern to personalised Yoga, Pranayama, Naturopathic, and Ayurvedic interventions — calibrated by the delta between Prakriti and current Vikriti state.</p>
+  <div class="sugg-grid">
+    <div class="sg"><div class="sg-icon">🧘</div><h3>Yoga</h3><p>Vata ↑ → Hatha slow flow, Tadasana, Balasana, Shavasana. Pitta ↑ → Chandra Namaskar, Sitali. Kapha ↑ → vigorous Surya Namaskar, Vinyasa.</p></div>
+    <div class="sg"><div class="sg-icon">🌬</div><h3>Pranayama</h3><p>HRV low → Nadi Shodhana. Cortisol high → Bhramari, Sheetali. SpO2 borderline → Kapalabhati. Sleep spindle deficit → Ujjayi morning protocol.</p></div>
+    <div class="sg"><div class="sg-icon">🌿</div><h3>Ayurveda</h3><p>Vata Vikriti → Ashwagandha, warm sesame Abhyanga. Pitta excess → Shatavari, aloe vera. Kapha stagnation → Trikatu, Garshana dry massage, ginger.</p></div>
+    <div class="sg"><div class="sg-icon">⚡</div><h3>Energy Forecast</h3><p>HRV + fNIRS + SpO2 → 3-hour cognitive energy prediction. Maps to Kaala Chakra (time-of-day dosha windows) for optimal work, creative, and rest scheduling.</p></div>
+    <div class="sg"><div class="sg-icon">🧠</div><h3>Guna State</h3><p>EEG alpha/beta + EDA coherence → real-time Sattva / Rajas / Tamas output. Drives Trataka, Brahmi nootropics, and mantra-raga-based Nada yoga therapy.</p></div>
+    <div class="sg"><div class="sg-icon">🌙</div><h3>Sleep Intelligence</h3><p>EEG delta + EOG + PPG nightly report: Yoga Nidra depth score, REM quality, spindle count, and HRV recovery grade. Morning Vikriti update from sleep data.</p></div>
+    <div class="sg"><div class="sg-icon">🏃</div><h3>Athletic Recovery</h3><p>HRV readiness + Pitta-Kapha balance for endurance vs strength training. Post-session Vata restoration via slow EOG scan, Shavasana protocol, and Kapha nourishment plan.</p></div>
+    <div class="sg"><div class="sg-icon">📋</div><h3>Clinical Export</h3><p>FHIR-compatible longitudinal report + Ayurvedic Vikriti trajectory for integrative medicine physicians. ABDM and AYUSH Grid compliant data architecture.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- SPECS -->
+<section id="specs">
+  <div class="sec-label">Technical Specifications</div>
+  <h2 class="sec-h">Device Specs</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem">
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden">
+      <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--border);font-size:14px;font-weight:600;color:var(--purple2)">⬡ NeuroSeva — Headband</div>
+      <table class="spec-table">
+        <tr><td>Form factor</td><td>30 mm elastic band, titanium module, 58 g</td></tr>
+        <tr><td>Electrodes</td><td>Ag/AgCl dry contact, 6 points + ground</td></tr>
+        <tr><td>EEG sampling</td><td>24-bit ADC, 250 Hz, 6 channels</td></tr>
+        <tr><td>fNIRS</td><td>760 nm / 850 nm wavelengths, 10 Hz</td></tr>
+        <tr><td>EDA / EMG</td><td>0–20 µS, 200 Hz forehead contact</td></tr>
+        <tr><td>Temperature</td><td>IR thermistor ±0.1°C, 1 Hz</td></tr>
+        <tr><td>Connectivity</td><td>BLE 5.2 + Wi-Fi 6 sync</td></tr>
+        <tr><td>Battery</td><td>12 hr continuous, 90 min USB-C charge</td></tr>
+        <tr><td>IP rating</td><td>IPX4 splash resistant</td></tr>
+        <tr><td>Certifications</td><td>CE, BIS, CDSCO Class B medical</td></tr>
+      </table>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden">
+      <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--border);font-size:14px;font-weight:600;color:var(--teal)">☽ NidraMudra — Sleep Mask</div>
+      <table class="spec-table">
+        <tr><td>Form factor</td><td>Contoured foam mask, 185 × 90 mm, 42 g</td></tr>
+        <tr><td>Electrodes</td><td>PVDF thin-film, 4 EEG + 2 EOG channels</td></tr>
+        <tr><td>EEG sampling</td><td>24-bit ADC, 250 Hz, 4 channels</td></tr>
+        <tr><td>EOG</td><td>Differential bilateral, ±70°, 250 Hz</td></tr>
+        <tr><td>IR eye tracker</td><td>940 nm LED array, 60 fps bilateral</td></tr>
+        <tr><td>PPG</td><td>Temporal artery, 3-wavelength, 100 Hz</td></tr>
+        <tr><td>Acoustic sensor</td><td>Bone conduction mic, 20–4000 Hz</td></tr>
+        <tr><td>Connectivity</td><td>BLE 5.2 sleep mode, auto-sync at wake</td></tr>
+        <tr><td>Battery</td><td>10 hr sleep session, 60 min charge</td></tr>
+        <tr><td>Certifications</td><td>CE, BIS, CDSCO Class B, EN 60601-1</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <h2>The First Device That Speaks<br>Both Sanskrit and Silicon</h2>
+  <p>NeuroTrikona is a Vedanta AI Labs initiative — where classical IKS knowledge systems meet frontier neuro-AI to create personalised wellness intelligence.</p>
+  <div class="hero-btns">
+    <button class="btn primary">Request Early Access</button>
+    <button class="btn">Download Whitepaper</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Vedanta AI Labs</span> · NeuroTrikona Device Platform · All rights reserved</p>
+  <p style="margin-top:6px">Designed for athletes, scientists, founders, doctors, and those who care deeply about physical and cognitive health.</p>
+</footer>
+
+<script>
+const bd=[
+  {n:'EEG T7 — left temporal',c:'#9b8fe8',d:'Alpha (8-12 Hz), beta (13-30 Hz), theta (4-8 Hz) from the left temporal lobe. High theta = meditative Sattva. High beta = Pitta-Rajas cognitive stress. Low alpha = Vata Manas aggravation. Bilateral T7-T8 coherence during pranayama maps Ida-Pingala balance.'},
+  {n:'EEG Fp1 — prefrontal left',c:'#9b8fe8',d:'Maps executive function, logic, and positive affect. Corresponds to Sadhaka Pitta — intelligence and will. Strong Fp1 alpha = balanced Pitta Manas. Fp1-Fp2 asymmetry classifies Manas Vikriti type and drives the personalised AI suggestion output.'},
+  {n:'fNIRS + IR Temperature',c:'#5fa8e8',d:'Near-infrared spectroscopy measures cerebral oxy-Hb — a direct readout of Sadhaka Pitta metabolic fire. IR thermistor: <32°C = Vata cold excess; >34°C = Pitta heat excess. The most novel sensor pair in the entire device for Manas Prakriti mapping.'},
+  {n:'EEG Fp2 — prefrontal right',c:'#9b8fe8',d:'Maps emotional processing and intuition — corresponding to Prana Vata in the mind. Elevated Fp2 theta during meditation = deep Vata-Sattva coherence. Drives Nadi Shodhana and Anulom Vilom recommendations to balance Ida-Pingala.'},
+  {n:'EEG T8 — right temporal',c:'#9b8fe8',d:'Holistic and musical cognition. Key zone activated by Nada yoga (raga therapy, mantra). High gamma coherence = heightened Pitta-Sattva insight. T8 response maps raga and mantra recommendations for Manas Vikriti correction.'},
+  {n:'EDA + EMG forehead',c:'#e87a52',d:'EDA from forehead = real-time Pitta-Rajas cortisol proxy. EMG frontalis = Vata Manas micro-tension indicator. Combined EDA+EMG coherence scores the Sattva/Rajas/Tamas Guna state and drives Bhramari, Sheetali, and Yoga Nidra recommendations.'},
+];
+const mk=[
+  {n:'EEG T7 — left temporal',c:'#9b8fe8',d:'N2 sleep spindles (12-14 Hz) and N3 delta slow waves (0.5-4 Hz). Deep delta = optimal Tarpaka Kapha — the Ayurvedic function of brain-cleansing via the glymphatic system. Low slow-wave power = Vata-Kapha Vikriti causing disturbed sleep.'},
+  {n:'EOG left electrode',c:'#e8a832',d:'Corneoretinal potential captures rapid irregular eye movements = REM (Svapna / dream state). Slow rolling movements = NREM onset. Gold standard for REM detection. Left-only EOG anomalies can flag neurological events for clinical users.'},
+  {n:'IR eye tracker (left)',c:'#5fa8e8',d:'IR LED + photodiode tracks pupil position and lid flutter. Blink rate <6/min during Trataka = Dharana concentration depth marker. Detects hypnagogic onset — the therapeutically rich Yoga Nidra transition between wakefulness and sleep.'},
+  {n:'EEG Fpz — center forehead',c:'#9b8fe8',d:'Corresponds to the Ajna Chakra zone. Captures vertex waves (N1), spindles (N2), and strongest delta (N3). Sustained 40 Hz gamma at Fpz during deep Yoga Nidra = proposed neural correlate of non-dual awareness. Outputs Prajna depth score.'},
+  {n:'IR eye tracker (right)',c:'#5fa8e8',d:'Bilateral IR completes 3D eye movement vector reconstruction. Enables dream-state analysis: eye velocity and direction during REM maps dream complexity and emotional valence — corresponding to Svapna Avastha quality in the sleep AI model.'},
+  {n:'EOG right electrode',c:'#e8a832',d:'Differential L–R = horizontal REM movements. Averaged L+R = vertical movements (lucid dream onset, upward gaze). EOG vertical spike during N2 triggers lucid-dream probability scoring and optional Yoga Nidra audio activation.'},
+  {n:'EEG T8 — right temporal',c:'#9b8fe8',d:'Memory consolidation via hippocampal-cortical coupling during sleep. High spindle density = strong Smriti (memory) and healthy Sadhaka Pitta. Low count + fragmented REM = Pitta-Vata Vikriti, requiring Shankhapushpi + extended Yoga Nidra protocol.'},
+  {n:'PPG — temporal artery',c:'#4ecba0',d:'Closest major pulse to the brain. Nightly HRV RMSSD = gold-standard Kapha recovery score. SpO2 dips <90% for >10 sec trigger snoring/apnea alert and next-morning Ujjayi + Kapalbhati protocol recommendation.'},
+];
+
+function ps(dv,i){
+  const d=dv==='b'?bd:mk;
+  const s=d[i];
+  document.getElementById('si-'+dv).innerHTML=`<div class="sd-name" style="color:${s.c}">${s.n}</div><div class="sd-text">${s.d}</div>`;
+  document.querySelectorAll('#lg-'+dv+' .li').forEach((e,j)=>e.classList.toggle('on',j===i));
+}
+function rl(dv){
+  const d=dv==='b'?bd:mk;
+  document.getElementById('lg-'+dv).innerHTML=d.map((s,i)=>`<div class="li" onclick="ps('${dv}',${i})"><span class="dot" style="background:${s.c}"></span><span>${i+1}. ${s.n.split('—')[0].trim()}</span></div>`).join('');
+}
+function swDev(dv){
+  ['b','m'].forEach(x=>{
+    document.getElementById('s'+x).classList.toggle('on',x===dv);
+    document.getElementById('btn-'+x).classList.toggle('on',x===dv);
+  });
+}
+rl('b'); rl('m'); swDev('b');
+</script>
+</body>
+</html>
